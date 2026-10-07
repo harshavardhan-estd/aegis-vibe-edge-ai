@@ -1,0 +1,57 @@
+name: AegisVibe Continuous Integration & Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  unit-tests:
+    name: Native DSP & TinyML Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up GCC Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc make cmake python3
+
+      - name: Run Embedded Test Suite
+        run: |
+          python3 tests/run_tests.py
+
+      - name: Build Host Emulation Simulator
+        run: |
+          cmake -B build
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+
+  firmware-build:
+    name: ESP32 Target Firmware Compilation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PlatformIO Core
+        run: |
+          pip install --upgrade platformio
+
+      - name: Compile ESP32 Firmware
+        run: |
+          pio run -e esp32dev
+
+      - name: Archive Firmware Binary Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aegis-vibe-esp32-firmware
+          path: .pio/build/esp32dev/firmware.bin
+          if-no-files-found: ignore
