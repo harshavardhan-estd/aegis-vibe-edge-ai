@@ -6,9 +6,13 @@
 [![RTOS: FreeRTOS](https://img.shields.io/badge/RTOS-FreeRTOS-green.svg)](https://www.freertos.org/)
 [![Standards: ISO 10816-3](https://img.shields.io/badge/Standards-ISO%2010816--3-purple.svg)](docs/ARCHITECTURE.md)
 
-**AegisVibe** is a production-grade, dual-core embedded condition-monitoring and predictive maintenance (PdM) node engineered in Modern C (C11) for rotating industrial assets (motors, gearboxes, pumps, and fans).
+**AegisVibe** is a prototype, dual-core embedded condition-monitoring and predictive maintenance (PdM) node engineered in Modern C (C11) for rotating industrial assets (motors, gearboxes, pumps, and fans).
 
 It combines deterministic signal acquisition, in-place **Cooley-Tukey Radix-2 Fast Fourier Transforms (FFT)**, **4th-moment Kurtosis** impact analysis, and an **adaptive multi-variate TinyML anomaly classifier** running on FreeRTOS under international **ISO 10816-3** mechanical vibration standards.
+
+
+
+> **Implementation Status:** The 256-point Radix-2 FFT, Hanning windowing, RMS/crest-factor/kurtosis/skewness extraction, ISO 10816-3 evaluator, distance-based anomaly classifier, and CLI are implemented in C11 and pass native Unity unit tests in GitHub Actions CI. Host simulation uses synthetic vibration waveforms (`hal_accel_mock.c`). The ESP32 FreeRTOS dual-core entry point (`src/main.cpp`) and MPU6050 I2C init helper (`src/hal/hal_accel_mpu6050.cpp`) target `esp32dev`.
 
 ---
 
