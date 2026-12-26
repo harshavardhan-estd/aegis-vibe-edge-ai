@@ -1,8 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(AegisVibe C)
+project(AegisVibe C CXX)
 
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_C_STANDARD_REQUIRED ON)
+
+set(CMAKE_CXX_STANDARD 17)
 
 include_directories(
     include
@@ -22,7 +24,7 @@ set(AEGIS_CORE_SRCS
 
 # Host Simulation Executable
 add_executable(aegis_simulator
-    src/main.c
+    src/main.cpp
     ${AEGIS_CORE_SRCS}
 )
 target_link_libraries(aegis_simulator m)
